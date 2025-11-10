@@ -1,0 +1,31 @@
+{
+  "name": "effect-course",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "start": "bun run src/index.ts",
+    "build": "bun build src/index.ts --outdir dist",
+    "format": "prettier --write .",
+    "test": "vitest",
+    "db:migrate": "bun run src/app/database/migrator.ts",
+    "dump-schema": "docker exec effect-course-postgres pg_dump -U postgres -d effect-course --schema-only --no-owner --no-privileges --no-comments | sed -E '/^--/d; /^SET /d; /^SELECT pg_catalog\\./d; s/^\\s*$//g; /^$/d' | awk 'NF > 0 {blank=0; print} NF == 0 {if (!blank) print; blank=1}' > src/app/database/migrations/_schema.sql"
+  },
+  "dependencies": {
+    "effect": "latest",
+    "@effect/sql": "latest",
+    "@effect/sql-pg": "latest",
+    "@effect/platform": "latest",
+    "@effect/platform-node": "latest",
+    "@testcontainers/postgresql": "latest"
+  },
+  "devDependencies": {
+    "@effect/vitest": "^0.25.1",
+    "vitest": "^3.2.0",
+    "@effect/language-service": "latest",
+    "@types/bun": "latest",
+    "prettier": "^3.6.2",
+    "typescript": "5.9.2"
+  }
+}
