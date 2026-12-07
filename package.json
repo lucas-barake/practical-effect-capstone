@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "test": "vitest",
     "db:migrate": "bun run src/app/database/migrator.ts",
-    "dump-schema": "docker exec effect-course-postgres pg_dump -U postgres -d effect-course --schema-only --no-owner --no-privileges --no-comments | sed -E '/^--/d; /^SET /d; /^SELECT pg_catalog\\./d; s/^\\s*$//g; /^$/d' | awk 'NF > 0 {blank=0; print} NF == 0 {if (!blank) print; blank=1}' > src/app/database/migrations/_schema.sql"
+    "dump-schema": "docker exec effect-course-postgres pg_dump -U postgres -d effect-course --schema-only --no-owner --no-privileges --no-comments | sed -E '/^--/d; /^SET /d; /^SELECT pg_catalog\\./d; s/^\\s*$//g; /^$/d' | awk 'NF > 0 {blank=0; print} NF == 0 {if (!blank) print; blank=1}' > src/app/database/migrations/_schema.sql",
+    "prepare": "effect-tsgo patch --typescript --no-oxlint"
   },
   "dependencies": {
     "effect": "latest",
@@ -23,9 +24,9 @@
   "devDependencies": {
     "@effect/vitest": "^0.25.1",
     "vitest": "^3.2.0",
-    "@effect/language-service": "latest",
     "@types/bun": "latest",
     "prettier": "^3.6.2",
-    "typescript": "5.9.2"
+    "typescript": "7.0.2",
+    "@effect/tsgo": "0.76.0"
   }
 }
